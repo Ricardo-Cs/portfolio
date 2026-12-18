@@ -37,9 +37,19 @@
     }
 }
 
+#home-cta .btn-outline-primary {
+    --bs-btn-color: var(--blue-dark);
+}
+
 #home-social ul li {
     list-style: none;
 }
+/* Fim da digitação: o cursor para de piscar */
+#author-dev-area.typing-done {
+    animation: none;
+    border-right-color: transparent;
+}
+
 /* Selo de disponibilidade */
 .availability-badge {
     display: inline-flex;

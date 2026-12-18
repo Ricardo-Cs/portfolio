@@ -11,8 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     backToTopButton.addEventListener("click", function () {
         window.scrollTo({
-            top: 0,
-            behavior: "smooth",
+            top: 0, // a rolagem suave vem do CSS, que respeita prefers-reduced-motion
         });
     });
 });

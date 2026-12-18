@@ -1,6 +1,7 @@
 const textElement = document.getElementById('author-dev-area');
 const text = ['Desenvolvedor Full-Stack', 'Graduando em Sistemas para Internet', 'Técnico em Informática para Internet'];
 let cout = 0;
+let cycleDone = false;
 const typingSpeed = 100;
 const eraseSpeed = 50;
 
@@ -12,6 +13,9 @@ function typeAndErase() {
             textElement.textContent += text[cout].charAt(charIndex);
             charIndex++;
             setTimeout(type, typingSpeed);
+        } else if (cycleDone) {
+            // Após mostrar todas as frases, para na primeira
+            textElement.classList.add('typing-done');
         } else {
             setTimeout(erase, 2000);
         }
@@ -25,6 +29,7 @@ function typeAndErase() {
         } else {
             charIndex = 0;
             cout = (cout + 1) % text.length;
+            cycleDone = cout === 0;
             setTimeout(type, typingSpeed);
         }
     }

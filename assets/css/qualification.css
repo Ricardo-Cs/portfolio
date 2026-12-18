@@ -39,11 +39,11 @@
 }
 
 .qualification-menu-item.active,  .qualification-menu-item:hover{
-    color: rgba(13, 110, 253, 0.9);
+    color: var(--blue-dark);
 }
 
 .qualification-menu-item.active svg, .qualification-menu-item:hover svg {
-    fill: rgba(13, 110, 253, 0.9);
+    fill: var(--blue-dark);
 }
 
 .qualification-data .qualification-subtitle, .qualification-calendar {

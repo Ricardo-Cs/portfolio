@@ -9,6 +9,7 @@
 :root {
     --coral: #ff606a;
     --coral-dark: #d62934;
+    --blue-dark: #0b5ed7; /* azul para textos sobre fundo claro */
 }
 
 html {
@@ -31,6 +32,23 @@ body {
     src: url(../fonts/Agustina-Signature.woff2) format("woff2"),
         url(../fonts/Agustina-Signature.otf) format("opentype");
     font-display: swap;
+}
+
+/* Link "Pular para o conteúdo": só aparece ao receber foco pelo teclado */
+.skip-link {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: var(--blue-dark);
+    font-weight: 500;
+}
+
+main:focus {
+    outline: none; /* recebe foco só pelo link de pular, não é interativo */
 }
 
 #logo-name {
@@ -119,14 +137,16 @@ body {
     font-size: 24px;
     cursor: pointer;
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
     opacity: 0;
+    visibility: hidden; /* invisível também para o teclado e para cliques */
     transform: translateY(20px);
     z-index: 3;
 }
 
 #back-to-top.show {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
 }
 
